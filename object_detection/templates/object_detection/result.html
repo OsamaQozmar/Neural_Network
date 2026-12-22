@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Result</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    img { max-width: 100%; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; }
+  </style>
+</head>
+<body>
+  {# The uploaded photo: its address comes from the saved Prediction row #}
+  <img src="{{ prediction.image.url }}" alt="Uploaded photo">
+
+  {# The label chosen by the neural network: Cat or Dog #}
+  <h1>{{ prediction.label }}</h1>
+
+  {# The confidence as a whole number from 0 to 100 #}
+  <p>Confidence: {{ prediction.confidence_percent }}%</p>
+
+  {# Link back to the upload page, using its URL name instead of a fixed address #}
+  <p><a href="{% url 'upload' %}">Upload another photo</a></p>
+
+  <h2>Recent predictions</h2>
+  <table>
+    <tr>
+      <th>Label</th>
+      <th>Confidence</th>
+      <th>When</th>
+    </tr>
+    {# Repeat one table row for each of the 10 newest predictions #}
+    {% for p in history %}
+    <tr>
+      <td>{{ p.label }}</td>
+      <td>{{ p.confidence_percent }}%</td>
+      <td>{{ p.created_at }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

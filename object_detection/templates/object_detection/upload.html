@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cat or Dog</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    button { padding: 8px 16px; }
+  </style>
+</head>
+<body>
+  <h1>Cat or Dog?</h1>
+  <p>Upload a photo and the neural network will tell you if it shows a cat or a dog.</p>
+
+  <form method="post" enctype="multipart/form-data">
+    {# Django refuses any POST form without this token (otherwise you get a 403 error) #}
+    {% csrf_token %}
+    <input type="file" name="image" accept="image/*" required>
+    <button type="submit">Classify</button>
+  </form>
+</body>
+</html>
